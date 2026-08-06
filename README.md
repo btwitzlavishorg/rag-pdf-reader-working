@@ -1,240 +1,130 @@
-<div align="center">
+# 📄 RAG PDF Intelligence Reader
 
-# 📄 RAG Based PDF Reader
-
-### 🚀 Retrieval-Augmented Generation (RAG) Application for Intelligent PDF Question Answering
-
-![Python](https://img.shields.io/badge/Python-3.11-blue?style=for-the-badge&logo=python)
-![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
-![LangChain](https://img.shields.io/badge/LangChain-00A67E?style=for-the-badge)
-![ChromaDB](https://img.shields.io/badge/ChromaDB-6C63FF?style=for-the-badge)
-![HuggingFace](https://img.shields.io/badge/HuggingFace-FFD21F?style=for-the-badge&logo=huggingface)
-![Ollama](https://img.shields.io/badge/Ollama-000000?style=for-the-badge)
-
-An AI-powered application that enables users to upload PDF documents and ask natural language questions using **Retrieval-Augmented Generation (RAG)**.
-
-</div>
+An enterprise-grade **Retrieval-Augmented Generation (RAG)** application for querying PDF documents powered by **Streamlit**, **LangChain**, **ChromaDB**, **Hugging Face Embeddings**, and **Qwen 2.5 / Ollama**.
 
 ---
 
-# 📌 Project Overview
+## ✨ Upgraded Features
 
-RAG Based PDF Reader is an AI-powered document question-answering application built using **LangChain**, **ChromaDB**, **Hugging Face Embeddings**, and **Ollama**.
-
-Instead of relying only on an LLM's knowledge, the application retrieves the most relevant information directly from uploaded PDF documents, ensuring more accurate and context-aware responses.
-
----
-
-# ✨ Features
-
-- 📄 Upload PDF documents
-- 📚 Extract text from PDFs
-- ✂️ Automatic text chunking
-- 🧠 Generate embeddings using Hugging Face
-- 🗂 Store embeddings in ChromaDB
-- 🔍 Semantic similarity search
-- 🤖 Answer questions using Ollama LLM
-- 💬 Natural language querying
-- ⚡ Fast retrieval pipeline
-- 🎯 Context-aware responses
-- 🌐 Simple Streamlit interface
+- 📚 **Multi-Document Library Management**: Ingest multiple PDF documents concurrently, switch between them, or delete individual files without wiping your entire index.
+- ⚡ **Optimized Chunking & Zero Truncation**: Custom 600-character chunking with 120-character overlap aligned to MiniLM's 256-token context limit, eliminating silent vector embedding truncation.
+- 🎯 **Relevance Confidence Scoring**: Calculates percentage relevance confidence scores (`🎯 Relevance: 98.3%`) for every retrieved snippet.
+- 📌 **Inline AI Citations**: Answers include explicit bracketed inline citations (`[Snippet X, Page Y]`) pointing directly to source pages.
+- 🔄 **Conversational Query Contextualization**: Automatically rewrites follow-up questions with past chat context to resolve implicit pronouns (`"it"`, `"this"`).
+- ☁️ **Cloud & Local LLM Support**: Instant out-of-the-box cloud inference with **Qwen 2.5** via Hugging Face API, or local offline inference with **Ollama**.
+- 🛡️ **Hardened Security & Resource Caching**: Full input path sanitization, HTML XSS protection, and cached resource loading (`@st.cache_resource` & `@lru_cache`).
 
 ---
 
-# 🏗️ Architecture Diagram
+## 🏗️ Architecture
 
 ```text
-                  +--------------------+
-                  |    Upload PDF      |
-                  +---------+----------+
-                            |
-                            ▼
-                 +----------------------+
-                 |   PDF Text Extractor |
-                 +----------+-----------+
-                            |
-                            ▼
-              +----------------------------+
-              | Recursive Text Splitter    |
-              +-------------+--------------+
-                            |
-                            ▼
-              +----------------------------+
-              | HuggingFace Embeddings     |
-              +-------------+--------------+
-                            |
-                            ▼
-                +-------------------------+
-                |      Chroma Vector DB   |
-                +-------------+-----------+
-                              |
-                    Similarity Search
-                              |
-                              ▼
-                +--------------------------+
-                |   Relevant Context       |
-                +-------------+------------+
-                              |
-                              ▼
-                  +-----------------------+
-                  |     Ollama LLM        |
-                  +-----------+-----------+
-                              |
-                              ▼
-                    💬 Generated Answer
+               +----------------------------------+
+               |  Multi-PDF Ingestion (Upload/Path)|
+               +----------------+-----------------+
+                                |
+                                ▼
+                   +--------------------------+
+                   |  PyPDFLoader & Chunker   |
+                   |  (chunk_size=600, ovlp=120)|
+                   +------------+-------------+
+                                |
+                                ▼
+                  +------------------------------+
+                  |  HuggingFace Embeddings      |
+                  |  (all-MiniLM-L6-v2)          |
+                  +--------------+---------------+
+                                |
+                                ▼
+                   +--------------------------+
+                   |  Multi-Doc Chroma DB     |
+                   |  (Metadata: doc_id, page) |
+                   +------------+-------------+
+                                |
+             MMR Search + Relevance Score Filtering
+                                |
+                                ▼
+               +----------------------------------+
+               | Conversational Query Rewriter    |
+               +----------------+-----------------+
+                                |
+                                ▼
+               +----------------------------------+
+               | Structured Prompt + Context +    |
+               | Inline Bracketed Citations       |
+               +----------------+-----------------+
+                                |
+                                ▼
+                   +--------------------------+
+                   | Qwen 2.5 / Ollama LLM    |
+                   +------------+-------------+
+                                |
+                                ▼
+                💬 Interactive Answer + Citations
 ```
 
 ---
 
-# 🛠️ Tech Stack
+## ⚙️ Quick Start Guide
 
-| Technology | Purpose |
-|------------|---------|
-| Python | Programming Language |
-| Streamlit | User Interface |
-| LangChain | RAG Pipeline |
-| ChromaDB | Vector Database |
-| Hugging Face | Embeddings |
-| Ollama | Local LLM |
-| PyPDFLoader | PDF Processing |
+### 1. Prerequisites & Virtual Environment
 
----
-
-# 📂 Folder Structure
-
-```text
-RAG_Based_PDF_Reader
-│
-├── data/
-│   └── sample.pdf
-│
-├── utils/
-│
-├── app.py
-├── ingest.py
-├── rag.py
-├── requirements.txt
-├── README.md
-└── .gitignore
-```
-
----
-
-# ⚙️ Installation Guide
-
-## Clone Repository
+Ensure you have **Python 3.10+** installed. Activate the project environment:
 
 ```bash
-git clone https://github.com/krithan-an/RAG_Based_PDF_Reader.git
-
-cd RAG_Based_PDF_Reader
-```
-
----
-
-## Create Virtual Environment
-
-```bash
-python -m venv venv
-```
-
-### Windows
-
-```bash
-venv\Scripts\activate
-```
-
-### Linux / macOS
-
-```bash
+# Activate virtual environment
 source venv/bin/activate
-```
 
----
-
-## Install Dependencies
-
-```bash
+# Install requirements (if needed)
 pip install -r requirements.txt
 ```
 
 ---
 
-## Install Ollama
+## 🚀 Running the Application
 
-Download from
+### Option A: Streamlit Web UI (Recommended)
 
-https://ollama.com
-
-Pull a model
-
-```bash
-ollama pull llama3
-```
-
----
-
-## Run the Application
+Launch the web interface:
 
 ```bash
 streamlit run app.py
 ```
 
----
-
-# 💻 Demo
-
-## Home Screen
-
-
-(Add screensh<img width="959" height="485" alt="Screenshot 2026-07-16 080359" src="https://github.com/user-attachments/assets/53313681-b66a-4829-a5e6-de5a7dce82e9" />
-
-
-## Ask Questions
-
-
-<img width="958" height="497" alt="Screenshot 2026-07-16 080306" src="https://github.com/user-attachments/assets/951c0896-e04c-46c7-a9d2-4b71fe0f7c70" />
-
-
-# 📈 Future Enhancements
-
-- ✅ Multiple PDF Upload Support
-- ✅ Chat History
-- ✅ Conversation Memory
-- ✅ OCR Support for Scanned PDFs
-- ✅ Source Citation
-- ✅ Multi-user Authentication
-- ✅ Cloud Deployment
-- ✅ PDF Summarization
-- ✅ Voice-based Queries
-- ✅ Support for DOCX and TXT files
+1. Open your browser at `http://localhost:8501`.
+2. In the **sidebar**, upload a PDF file or provide a local path, then click **🚀 Ingest Document**.
+3. Manage your document library, switch models, and ask questions!
 
 ---
 
-# 🚀 Use Cases
+### Option B: Command Line Interface (CLI)
 
-- Research Paper Analysis
-- Company Documentation
-- Legal Document Search
-- Educational Learning
-- Technical Documentation
-- Internal Knowledge Base
-- Policy Document Assistant
+#### 1. Ingest a PDF document:
+```bash
+python ingest.py --file data/campusX_AgenticAI.pdf
+```
+
+#### 2. Query interactively in terminal:
+```bash
+python rag.py
+```
+
+#### 3. Single-question execution:
+```bash
+python rag.py --file data/campusX_AgenticAI.pdf --query "What is the agentic AI syllabus?"
+```
 
 ---
 
-GitHub: https://github.com/krithan-an
+## 📁 Repository Structure
 
----
-
-# ⭐ Support
-
-If you found this project useful,
-
-⭐ Star this repository
-
-and feel free to contribute!
-
-
-
-
+```text
+RAG_Based_PDF_Reader/
+├── app.py           # Streamlit Web UI (Multi-doc management, Chat, Citations)
+├── ingest.py        # PDF document loader, chunker, & ChromaDB multi-doc indexer
+├── rag.py           # Query contextualization, relevance search, & LLM generation
+├── config.py        # Centralized configurations, ProviderType Enum, & constants
+├── requirements.txt # Dependencies
+├── .gitignore       # Git ignore rules
+└── README.md        # Project documentation
+```

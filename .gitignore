@@ -1,0 +1,23 @@
+# Database & Ingested Data
+db/
+test_db/
+data/*.pdf
+!data/sample.pdf
+
+# Python / Virtual Environment
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+vemv/
+bin/
+.env
+
+# Streamlit
+.streamlit/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
