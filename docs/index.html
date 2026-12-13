@@ -67,8 +67,7 @@
             <li>Streamlit</li>
             <li>LangChain</li>
             <li>ChromaDB</li>
-            <li>Qwen 2.5</li>
-            <li>Ollama</li>
+            <li>Qwen 2.5 · Ollama</li>
           </ul>
         </div>
 
@@ -78,8 +77,8 @@
               <span class="window-dots"><i></i><i></i><i></i></span>
               <span class="window-title">localhost:8501</span>
             </div>
-            <img src="assets/app-home.png" alt="RAG PDF Intelligence Reader home screen with document library and chat input" width="1280" height="800" loading="eager" />
-            <figcaption>Live screenshot — Streamlit UI running locally.</figcaption>
+            <img src="assets/app-chat.png" alt="RAG PDF Intelligence Reader answering a question about an indexed PDF, with inline citations" width="1280" height="800" loading="eager" />
+            <figcaption>Live screenshot — a grounded answer with page-level citations.</figcaption>
           </figure>
         </div>
       </div>
@@ -189,14 +188,17 @@
 
     <!-- DEMO -->
     <section class="section" id="demo">
-      <div class="container demo-grid">
-        <div class="demo-copy reveal">
+      <div class="container">
+        <div class="section-head reveal">
           <p class="kicker">See it work</p>
           <h2>Answers you can verify</h2>
           <p class="section-sub">
             Ask a question, get a streamed answer, then open the source panel to inspect exactly
             which passages — and which pages — the model used.
           </p>
+        </div>
+
+        <div class="demo-row reveal">
           <ul class="check-list">
             <li>Page-accurate citations for every claim</li>
             <li>Per-snippet relevance percentages</li>
@@ -210,13 +212,14 @@
             <button class="sample-q" type="button">“Explain the architecture described on page 12.”</button>
           </div>
         </div>
-        <figure class="window reveal">
+
+        <figure class="window reveal demo-window">
           <div class="window-bar">
             <span class="window-dots"><i></i><i></i><i></i></span>
             <span class="window-title">localhost:8501 — chat</span>
           </div>
-          <img src="assets/app-chat.png" alt="Chat answer with inline citations and expandable source snippets" width="1280" height="900" loading="lazy" />
-          <figcaption>Streaming answer with citations and relevance-scored sources.</figcaption>
+          <img src="assets/app-sources.png" alt="Expanded source panel showing cited PDF snippets with relevance scores" width="1280" height="900" loading="lazy" />
+          <figcaption>Expandable sources with relevance scores and the raw retrieved text.</figcaption>
         </figure>
       </div>
     </section>
