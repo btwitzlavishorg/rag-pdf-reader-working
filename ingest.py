@@ -1,25 +1,5 @@
 import os
 import argparse
-from typing import Union, Dict, Any
-from pathlib import Path
-
-import chromadb
-from langchain_community.document_loaders import PyPDFLoader
-from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_huggingface import HuggingFaceEmbeddings
-from langchain_chroma import Chroma
-
-from config import (
-    DEFAULT_DATA_DIR,
-    DEFAULT_DB_DIR,
-    EMBEDDING_MODEL_NAME,
-    CHUNK_SIZE,
-    CHUNK_OVERLAP,
-)
-
-
-import os
-import argparse
 import logging
 from typing import Union, Dict, Any, List
 from pathlib import Path

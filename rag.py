@@ -1,3 +1,9 @@
+import os
+import argparse
+import logging
+from typing import Any, Dict, List, Optional, Tuple, Generator, Union
+
+import chromadb
 from langchain_chroma import Chroma
 from langchain_huggingface import HuggingFaceEmbeddings
 from huggingface_hub import InferenceClient
@@ -23,6 +29,15 @@ logger = logging.getLogger(__name__)
 
 # Global cache for local transformers pipelines
 _transformers_pipes: Dict[str, Any] = {}
+
+
+def _field(obj: Any, key: str, default: Any = None) -> Any:
+    """Safely read a field from either a dict or an ollama/Pydantic response object."""
+    if obj is None:
+        return default
+    if isinstance(obj, dict):
+        return obj.get(key, default)
+    return getattr(obj, key, default)
 
 
 def is_db_ready(db_dir: str = DEFAULT_DB_DIR) -> bool:
@@ -257,7 +272,7 @@ def ask_question(
                 model=model_name,
                 messages=[{"role": "user", "content": prompt}]
             )
-            answer_text = response.get("message", {}).get("content", "No response generated.")
+            answer_text = _field(_field(response, "message", {}), "content", "No response generated.") or "No response generated."
         elif "Local Transformers" in provider or "TinyLlama" in model_name:
             pipe = get_local_transformers_pipe(model_name)
             messages = [{"role": "user", "content": prompt}]
@@ -334,7 +349,7 @@ def stream_ask_question(
             def ollama_token_generator():
                 try:
                     for chunk in response_stream:
-                        content = chunk.get("message", {}).get("content", "")
+                        content = _field(_field(chunk, "message", {}), "content", "")
                         if content:
                             yield content
                 except Exception as e:

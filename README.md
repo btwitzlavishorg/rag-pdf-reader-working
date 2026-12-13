@@ -1,32 +1,36 @@
 # 📄 RAG PDF Intelligence Reader
 
-An enterprise-grade **Retrieval-Augmented Generation (RAG)** application for querying PDF documents powered by **Streamlit**, **LangChain**, **ChromaDB**, **Hugging Face Embeddings**, and **Qwen 2.5 / Ollama**.
+An enterprise-grade **Retrieval-Augmented Generation (RAG)** application for querying PDF documents, powered by **Streamlit**, **LangChain**, **ChromaDB**, **Hugging Face Embeddings**, and **Qwen 2.5 / Ollama**.
+
+**🌐 Project page:** https://btwitzlavishorg.github.io/rag-pdf-reader-working/ · **📦 Source:** https://github.com/btwitzlavishorg/rag-pdf-reader-working
+
+![RAG PDF Reader home screen](docs/assets/app-home.png)
 
 ---
 
-## ✨ Upgraded Features
+## ✨ Features
 
-- 📚 **Multi-Document Library Management**: Ingest multiple PDF documents concurrently, switch between them, or delete individual files without wiping your entire index.
-- ⚡ **Optimized Chunking & Zero Truncation**: Custom 600-character chunking with 120-character overlap aligned to MiniLM's 256-token context limit, eliminating silent vector embedding truncation.
-- 🎯 **Relevance Confidence Scoring**: Calculates percentage relevance confidence scores (`🎯 Relevance: 98.3%`) for every retrieved snippet.
-- 📌 **Inline AI Citations**: Answers include explicit bracketed inline citations (`[Snippet X, Page Y]`) pointing directly to source pages.
-- 🔄 **Conversational Query Contextualization**: Automatically rewrites follow-up questions with past chat context to resolve implicit pronouns (`"it"`, `"this"`).
-- ☁️ **Cloud & Local LLM Support**: Instant out-of-the-box cloud inference with **Qwen 2.5** via Hugging Face API, or local offline inference with **Ollama**.
-- 🛡️ **Hardened Security & Resource Caching**: Full input path sanitization, HTML XSS protection, and cached resource loading (`@st.cache_resource` & `@lru_cache`).
+- 📚 **Multi-Document Library Management** — Ingest multiple PDFs concurrently, switch between them, or delete individual files without wiping the whole index.
+- ⚡ **Optimized Chunking & Zero Truncation** — 600-character chunks with 120-character overlap stay within MiniLM's 256-token limit, eliminating silent embedding truncation.
+- 🎯 **Relevance Confidence Scoring** — Every retrieved snippet gets a percentage relevance score (`🎯 Relevance: 98.3%`).
+- 📌 **Inline AI Citations** — Answers include bracketed citations (`[Snippet X, Page Y]`) pointing to the exact source page.
+- 🔄 **Conversational Query Contextualization** — Follow-up questions are rewritten using chat history so `"it"` and `"this"` resolve correctly.
+- ☁️ **Cloud & Local LLM Support** — Qwen 2.5 via the Hugging Face Inference API, or fully offline inference with Ollama.
+- 🛡️ **Hardened Inputs & Caching** — Path sanitization, HTML escaping, and cached resources (`@st.cache_resource`, `@lru_cache`).
 
 ---
 
 ## 🏗️ Architecture
 
 ```text
-               +----------------------------------+
-               |  Multi-PDF Ingestion (Upload/Path)|
-               +----------------+-----------------+
+               +-----------------------------------+
+               | Multi-PDF Ingestion (Upload/Path) |
+               +----------------+------------------+
                                 |
                                 ▼
                    +--------------------------+
                    |  PyPDFLoader & Chunker   |
-                   |  (chunk_size=600, ovlp=120)|
+                   |  (chunk_size=600, ovlp=120) |
                    +------------+-------------+
                                 |
                                 ▼
@@ -38,10 +42,10 @@ An enterprise-grade **Retrieval-Augmented Generation (RAG)** application for que
                                 ▼
                    +--------------------------+
                    |  Multi-Doc Chroma DB     |
-                   |  (Metadata: doc_id, page) |
+                   |  (doc, page, chunk meta) |
                    +------------+-------------+
                                 |
-             MMR Search + Relevance Score Filtering
+              Similarity Search + Relevance Filtering
                                 |
                                 ▼
                +----------------------------------+
@@ -50,8 +54,7 @@ An enterprise-grade **Retrieval-Augmented Generation (RAG)** application for que
                                 |
                                 ▼
                +----------------------------------+
-               | Structured Prompt + Context +    |
-               | Inline Bracketed Citations       |
+               | Prompt + Context + Citations     |
                +----------------+-----------------+
                                 |
                                 ▼
@@ -60,58 +63,66 @@ An enterprise-grade **Retrieval-Augmented Generation (RAG)** application for que
                    +------------+-------------+
                                 |
                                 ▼
-                💬 Interactive Answer + Citations
+                💬 Streaming Answer + Citations
 ```
 
 ---
 
-## ⚙️ Quick Start Guide
+## ⚙️ Quick Start
 
-### 1. Prerequisites & Virtual Environment
-
-Ensure you have **Python 3.10+** installed. Activate the project environment:
+**Prerequisites:** Python 3.10+. You also need either [Ollama](https://ollama.com) or a Hugging Face token with Inference API access.
 
 ```bash
-# Activate virtual environment
-source venv/bin/activate
+git clone https://github.com/btwitzlavishorg/rag-pdf-reader-working.git
+cd rag-pdf-reader-working
 
-# Install requirements (if needed)
+python -m venv venv
+source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
+```
+
+### Model backend
+
+**Option A — Ollama (local, offline):**
+
+```bash
+ollama pull qwen2.5
+```
+
+**Option B — Hugging Face API (no local model):**
+
+```bash
+export HF_TOKEN="hf_your_token_here"
 ```
 
 ---
 
 ## 🚀 Running the Application
 
-### Option A: Streamlit Web UI (Recommended)
-
-Launch the web interface:
+### Streamlit Web UI (recommended)
 
 ```bash
 streamlit run app.py
 ```
 
-1. Open your browser at `http://localhost:8501`.
-2. In the **sidebar**, upload a PDF file or provide a local path, then click **🚀 Ingest Document**.
-3. Manage your document library, switch models, and ask questions!
+1. Open **http://localhost:8501**.
+2. In the sidebar, upload a PDF (or enter a path on disk) and click **🚀 Ingest Document**.
+3. Ask questions in the chat. Open **📌 View Referenced Source Snippets** to inspect the cited passages.
 
----
+A small demo document is included at `data/sample.pdf` if you want to try it immediately.
 
-### Option B: Command Line Interface (CLI)
+### Command Line Interface
 
-#### 1. Ingest a PDF document:
 ```bash
-python ingest.py --file data/campusX_AgenticAI.pdf
-```
+# Index a document
+python ingest.py --file data/sample.pdf
 
-#### 2. Query interactively in terminal:
-```bash
-python rag.py
-```
+# Interactive chat
+python rag.py --provider "Ollama (Local)" --model qwen2.5
 
-#### 3. Single-question execution:
-```bash
-python rag.py --file data/campusX_AgenticAI.pdf --query "What is the agentic AI syllabus?"
+# One-shot question
+python rag.py --provider "Ollama (Local)" --model qwen2.5 \
+  --query "What are the prerequisites for Module 3?"
 ```
 
 ---
@@ -119,12 +130,23 @@ python rag.py --file data/campusX_AgenticAI.pdf --query "What is the agentic AI 
 ## 📁 Repository Structure
 
 ```text
-RAG_Based_PDF_Reader/
-├── app.py           # Streamlit Web UI (Multi-doc management, Chat, Citations)
-├── ingest.py        # PDF document loader, chunker, & ChromaDB multi-doc indexer
-├── rag.py           # Query contextualization, relevance search, & LLM generation
-├── config.py        # Centralized configurations, ProviderType Enum, & constants
-├── requirements.txt # Dependencies
-├── .gitignore       # Git ignore rules
-└── README.md        # Project documentation
+rag-pdf-reader-working/
+├── app.py              # Streamlit UI — library management, chat, citations
+├── ingest.py           # PDF loading, chunking, embedding, ChromaDB indexing
+├── rag.py              # Query rewriting, retrieval, prompt & LLM generation
+├── config.py           # Central configuration and tunable constants
+├── requirements.txt    # Python dependencies
+├── data/               # Uploaded PDFs (sample included)
+├── docs/               # GitHub Pages project site
+└── README.md
 ```
+
+---
+
+## 🌐 Project Site
+
+The `docs/` folder contains a static landing page published with GitHub Pages:
+
+**https://btwitzlavishorg.github.io/rag-pdf-reader-working/**
+
+To update it, edit `docs/index.html` and push to `main` — Pages redeploys automatically.

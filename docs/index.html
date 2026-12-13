@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAG PDF Intelligence Reader — Ask your PDFs anything</title>
+  <meta name="description" content="A local-first Retrieval-Augmented Generation app that turns any PDF into an answer engine, with page-level citations and relevance scores. Built with Streamlit, LangChain, ChromaDB and Qwen 2.5." />
+  <meta property="og:title" content="RAG PDF Intelligence Reader" />
+  <meta property="og:description" content="Ask your PDFs anything. Local-first RAG with page-level citations, powered by Streamlit, LangChain, ChromaDB and Qwen 2.5." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+  <noscript>
+    <style>.reveal{opacity:1 !important;transform:none !important}</style>
+  </noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">📄</span>
+        <span class="brand-text">RAG PDF<span class="brand-accent">Reader</span></span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#architecture">Architecture</a></li>
+        <li><a href="#demo">Demo</a></li>
+        <li><a href="#quickstart">Quick start</a></li>
+        <li>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/btwitzlavishorg/rag-pdf-reader-working" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            GitHub
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span class="dot"></span> Retrieval-Augmented Generation · Streamlit</p>
+          <h1>Ask your PDFs <span class="grad-text">anything.</span></h1>
+          <p class="lede">
+            Turn any document into an answer engine. The RAG PDF Intelligence Reader chunks,
+            embeds and indexes your PDFs, retrieves the most relevant passages, and streams
+            grounded answers with <strong>page-level citations</strong> — powered by Qwen 2.5
+            through Ollama or the Hugging Face API.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#quickstart">Get started</a>
+            <a class="btn btn-ghost" href="https://github.com/btwitzlavishorg/rag-pdf-reader-working" target="_blank" rel="noopener">
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+              View source
+            </a>
+          </div>
+          <ul class="badges" aria-label="Technology stack">
+            <li>Python 3.10+</li>
+            <li>Streamlit</li>
+            <li>LangChain</li>
+            <li>ChromaDB</li>
+            <li>Qwen 2.5</li>
+            <li>Ollama</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual reveal">
+          <figure class="window">
+            <div class="window-bar">
+              <span class="window-dots"><i></i><i></i><i></i></span>
+              <span class="window-title">localhost:8501</span>
+            </div>
+            <img src="assets/app-home.png" alt="RAG PDF Intelligence Reader home screen with document library and chat input" width="1280" height="800" loading="eager" />
+            <figcaption>Live screenshot — Streamlit UI running locally.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats-band" aria-label="Project facts">
+      <div class="container stats">
+        <div class="stat"><span class="stat-num">600<span>ch</span></span><span class="stat-label">chunk size, tuned to MiniLM</span></div>
+        <div class="stat"><span class="stat-num">120<span>ch</span></span><span class="stat-label">overlap, no truncated context</span></div>
+        <div class="stat"><span class="stat-num">100<span>%</span></span><span class="stat-label">offline with Ollama</span></div>
+        <div class="stat"><span class="stat-num">0<span>bytes</span></span><span class="stat-label">sent to a third party in local mode</span></div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">Capabilities</p>
+          <h2>Everything a document assistant should be</h2>
+          <p class="section-sub">Not a chatbot bolted onto a PDF. A retrieval pipeline designed to keep answers grounded, traceable and fast.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="card reveal">
+            <div class="card-icon">📚</div>
+            <h3>Multi-document library</h3>
+            <p>Ingest several PDFs at once, see chunk and page counts per file, and delete a single document without wiping the whole index.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-icon">⚡</div>
+            <h3>Chunking that avoids truncation</h3>
+            <p>600-character chunks with 120-character overlap stay inside MiniLM's 256-token window, so embeddings never silently lose text.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-icon">🎯</div>
+            <h3>Relevance confidence</h3>
+            <p>Every retrieved snippet carries a percentage relevance score, so you can judge how strongly an answer is supported.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-icon">📌</div>
+            <h3>Inline citations</h3>
+            <p>Answers include bracketed references like <code>[Snippet 2, Page 7]</code> that map directly back to the source passage.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-icon">🔄</div>
+            <h3>Conversational memory</h3>
+            <p>Follow-up questions are rewritten with prior context, so pronouns such as “it” or “this” resolve to the right topic.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-icon">☁️</div>
+            <h3>Cloud or fully local</h3>
+            <p>Use Qwen 2.5 through the Hugging Face Inference API, or keep everything on-device with Ollama — same interface, one switch.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHITECTURE -->
+    <section class="section section-alt" id="architecture">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">Under the hood</p>
+          <h2>From raw PDF to cited answer</h2>
+          <p class="section-sub">A transparent pipeline — each stage is a small, readable module you can swap out.</p>
+        </div>
+
+        <ol class="pipeline">
+          <li class="pipe-step reveal">
+            <span class="pipe-num">01</span>
+            <div><h3>Ingest</h3><p>Upload a file or point to a path. Inputs are sanitized and stored under <code>data/</code>.</p></div>
+          </li>
+          <li class="pipe-step reveal">
+            <span class="pipe-num">02</span>
+            <div><h3>Parse &amp; chunk</h3><p>PyPDFLoader extracts pages, then a recursive splitter produces overlapping 600-character chunks.</p></div>
+          </li>
+          <li class="pipe-step reveal">
+            <span class="pipe-num">03</span>
+            <div><h3>Embed</h3><p>Sentence-Transformers <code>all-MiniLM-L6-v2</code> turns each chunk into a dense vector, cached after first load.</p></div>
+          </li>
+          <li class="pipe-step reveal">
+            <span class="pipe-num">04</span>
+            <div><h3>Index</h3><p>ChromaDB persists vectors with document, page and chunk metadata for precise filtering and deletion.</p></div>
+          </li>
+          <li class="pipe-step reveal">
+            <span class="pipe-num">05</span>
+            <div><h3>Retrieve</h3><p>Similarity search fetches 24 candidates, filters by a relevance floor and keeps the top <em>k</em> passages.</p></div>
+          </li>
+          <li class="pipe-step reveal">
+            <span class="pipe-num">06</span>
+            <div><h3>Prompt</h3><p>Context, conversation history and strict citation rules are assembled into a grounded system prompt.</p></div>
+          </li>
+          <li class="pipe-step reveal">
+            <span class="pipe-num">07</span>
+            <div><h3>Generate</h3><p>Qwen 2.5 streams the answer token by token; each claim cites its snippet and page.</p></div>
+          </li>
+        </ol>
+
+        <div class="stack-row reveal" aria-label="Project files">
+          <div class="file-chip"><code>app.py</code><span>Streamlit UI</span></div>
+          <div class="file-chip"><code>ingest.py</code><span>Loader &amp; indexer</span></div>
+          <div class="file-chip"><code>rag.py</code><span>Retrieval &amp; generation</span></div>
+          <div class="file-chip"><code>config.py</code><span>Tunable constants</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEMO -->
+    <section class="section" id="demo">
+      <div class="container demo-grid">
+        <div class="demo-copy reveal">
+          <p class="kicker">See it work</p>
+          <h2>Answers you can verify</h2>
+          <p class="section-sub">
+            Ask a question, get a streamed answer, then open the source panel to inspect exactly
+            which passages — and which pages — the model used.
+          </p>
+          <ul class="check-list">
+            <li>Page-accurate citations for every claim</li>
+            <li>Per-snippet relevance percentages</li>
+            <li>Expandable source cards with the raw text</li>
+            <li>Works with course notes, papers, reports and manuals</li>
+          </ul>
+          <div class="sample-questions">
+            <p class="sample-title">Try questions like</p>
+            <button class="sample-q" type="button">“Summarize the main topics in this document.”</button>
+            <button class="sample-q" type="button">“What are the prerequisites for Module 3?”</button>
+            <button class="sample-q" type="button">“Explain the architecture described on page 12.”</button>
+          </div>
+        </div>
+        <figure class="window reveal">
+          <div class="window-bar">
+            <span class="window-dots"><i></i><i></i><i></i></span>
+            <span class="window-title">localhost:8501 — chat</span>
+          </div>
+          <img src="assets/app-chat.png" alt="Chat answer with inline citations and expandable source snippets" width="1280" height="900" loading="lazy" />
+          <figcaption>Streaming answer with citations and relevance-scored sources.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- QUICK START -->
+    <section class="section section-alt" id="quickstart">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">Run it yourself</p>
+          <h2>Up and running in two minutes</h2>
+          <p class="section-sub">Clone the repository, install dependencies, and choose your model backend.</p>
+        </div>
+
+        <div class="quickstart-grid">
+          <div class="steps reveal">
+            <div class="step">
+              <span class="step-num">1</span>
+              <div class="step-body">
+                <h3>Clone &amp; install</h3>
+                <div class="code">
+                  <pre><code>git clone https://github.com/btwitzlavishorg/rag-pdf-reader-working.git
+cd rag-pdf-reader-working
+python -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt</code></pre>
+                  <button class="copy-btn" type="button" aria-label="Copy install commands">Copy</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="step">
+              <span class="step-num">2</span>
+              <div class="step-body">
+                <h3>Pick a model backend</h3>
+                <div class="tabs" role="tablist" aria-label="Model backend">
+                  <button class="tab active" role="tab" aria-selected="true" data-tab="ollama">Ollama (local)</button>
+                  <button class="tab" role="tab" aria-selected="false" data-tab="hf">Hugging Face API</button>
+                </div>
+                <div class="tab-panel" data-panel="ollama">
+                  <p>Install Ollama, then pull the model once:</p>
+                  <div class="code">
+                    <pre><code>ollama pull qwen2.5</code></pre>
+                    <button class="copy-btn" type="button" aria-label="Copy Ollama command">Copy</button>
+                  </div>
+                </div>
+                <div class="tab-panel hidden" data-panel="hf">
+                  <p>No local GPU needed. Provide a read token with Inference API access:</p>
+                  <div class="code">
+                    <pre><code>export HF_TOKEN="hf_your_token_here"</code></pre>
+                    <button class="copy-btn" type="button" aria-label="Copy token command">Copy</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="step">
+              <span class="step-num">3</span>
+              <div class="step-body">
+                <h3>Launch the app</h3>
+                <div class="code">
+                  <pre><code>streamlit run app.py</code></pre>
+                  <button class="copy-btn" type="button" aria-label="Copy launch command">Copy</button>
+                </div>
+                <p class="step-note">Open <a href="http://localhost:8501" target="_blank" rel="noopener">localhost:8501</a>, upload a PDF in the sidebar, click <strong>Ingest Document</strong>, then start asking.</p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="cli-card reveal">
+            <h3>Prefer the terminal?</h3>
+            <p>Every stage is scriptable. Index a file and query it without the UI:</p>
+            <div class="code">
+              <pre><code>python ingest.py --file data/report.pdf
+
+python rag.py --query "What is the revenue outlook?"</code></pre>
+              <button class="copy-btn" type="button" aria-label="Copy CLI commands">Copy</button>
+            </div>
+            <hr />
+            <h3>Requirements</h3>
+            <ul class="check-list compact">
+              <li>Python 3.10 or newer</li>
+              <li>~2 GB disk for models &amp; dependencies</li>
+              <li>Ollama or a Hugging Face token</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <div class="container cta-inner reveal">
+        <h2>Ready to interrogate your documents?</h2>
+        <p>Star the repo, clone it, and point it at the PDF that has been sitting in your downloads folder.</p>
+        <div class="hero-actions center">
+          <a class="btn btn-primary" href="https://github.com/btwitzlavishorg/rag-pdf-reader-working" target="_blank" rel="noopener">Open on GitHub</a>
+          <a class="btn btn-ghost" href="#quickstart">Quick start</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Built with Streamlit, LangChain, ChromaDB &amp; Qwen 2.5.</p>
+      <p class="footer-links">
+        <a href="https://github.com/btwitzlavishorg/rag-pdf-reader-working" target="_blank" rel="noopener">Source</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/btwitzlavishorg/rag-pdf-reader-working/blob/main/README.md" target="_blank" rel="noopener">README</a>
+        <span aria-hidden="true">·</span>
+        <a href="#top">Back to top</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

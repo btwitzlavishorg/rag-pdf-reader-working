@@ -1,0 +1,82 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 473 >>
+stream
+BT /F1 20 Tf 72 760 Td (Agentic AI - Course Syllabus) Tj ET
+BT /F1 12 Tf 72 720 Td 16 TL
+(Module 1: Foundations of Agentic AI) Tj T*
+(What makes a system agentic: autonomy, goal-directed behaviour,) Tj T*
+(tool use, and iterative reasoning. Contrast with single-shot LLMs.) Tj T*
+() Tj T*
+(Module 2: LLM Agents and Tool Calling) Tj T*
+(Function calling, structured outputs, ReAct loops, and guardrails.) Tj T*
+(Lab: build a calculator agent with a tool registry.) Tj T*
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 506 >>
+stream
+BT /F1 20 Tf 72 760 Td (Module 3: Retrieval-Augmented Generation) Tj ET
+BT /F1 12 Tf 72 720 Td 16 TL
+(Why retrieval: grounding, freshness, and attribution.) Tj T*
+(Chunking strategies, embeddings, vector databases, and reranking.) Tj T*
+(Evaluation: recall@k, citation accuracy, and hallucination checks.) Tj T*
+() Tj T*
+(Module 4: Multi-Agent Systems) Tj T*
+(Planner-executor patterns, critique loops, and agent communication.) Tj T*
+(Case study: research assistant with web and document tools.) Tj T*
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 460 >>
+stream
+BT /F1 20 Tf 72 760 Td (Module 5: Deployment and Safety) Tj ET
+BT /F1 12 Tf 72 720 Td 16 TL
+(Serving agents with FastAPI and Streamlit.) Tj T*
+(Observability: tracing, token accounting, and failure analysis.) Tj T*
+(Prompt injection, data exfiltration, and least-privilege tools.) Tj T*
+() Tj T*
+(Assessment) Tj T*
+(40% lab assignments, 30% capstone project, 30% final viva.) Tj T*
+(Prerequisites: Python, basic machine learning, and linear algebra.) Tj T*
+ET
+endstream
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000133 00000 n 
+0000000230 00000 n 
+0000000356 00000 n 
+0000000879 00000 n 
+0000001005 00000 n 
+0000001561 00000 n 
+0000001687 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+2197
+%%EOF
