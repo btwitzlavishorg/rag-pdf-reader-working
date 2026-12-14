@@ -28,6 +28,17 @@ st.set_page_config(
 # Custom CSS for polished, modern UI aesthetics
 st.markdown("""
 <style>
+    /* Pure black app shell */
+    [data-testid="stAppViewContainer"],
+    [data-testid="stHeader"] {
+        background-color: #000000;
+    }
+
+    [data-testid="stSidebar"] {
+        background-color: #050505;
+        border-right: 1px solid #1f1f1f;
+    }
+
     /* Main container styling */
     .main .block-container {
         padding-top: 1.5rem;
@@ -37,13 +48,13 @@ st.markdown("""
     
     /* Header card styling */
     .header-card {
-        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-        border: 1px solid #334155;
+        background: linear-gradient(135deg, #000000 0%, #0a0a0a 100%);
+        border: 1px solid #262626;
         border-radius: 12px;
         padding: 1.5rem 2rem;
         margin-bottom: 1.5rem;
-        color: #f8fafc;
-        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+        color: #fafafa;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.8);
     }
     
     .header-title {
@@ -56,20 +67,21 @@ st.markdown("""
     }
     
     .header-subtitle {
-        color: #94a3b8;
+        color: #a3a3a3;
         font-size: 0.95rem;
     }
     
     /* Source box styling */
     .source-box {
-        background-color: #0f172a;
+        background-color: #050505;
+        border: 1px solid #1f1f1f;
         border-left: 4px solid #3b82f6;
         padding: 0.85rem 1.1rem;
         border-radius: 6px;
         margin-bottom: 0.75rem;
         font-size: 0.9rem;
-        color: #e2e8f0;
-        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        color: #e5e5e5;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.6);
     }
     
     .source-meta {
@@ -92,8 +104,8 @@ st.markdown("""
 
     /* Document card in sidebar */
     .doc-card {
-        background-color: #1e293b;
-        border: 1px solid #334155;
+        background-color: #0a0a0a;
+        border: 1px solid #262626;
         border-radius: 8px;
         padding: 0.6rem 0.8rem;
         margin-bottom: 0.5rem;
@@ -102,12 +114,12 @@ st.markdown("""
 
     .doc-card-title {
         font-weight: 600;
-        color: #f1f5f9;
+        color: #fafafa;
         word-break: break-all;
     }
 
     .doc-card-stats {
-        color: #94a3b8;
+        color: #a3a3a3;
         font-size: 0.78rem;
         margin-top: 2px;
     }
