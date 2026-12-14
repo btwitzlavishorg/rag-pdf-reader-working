@@ -75,7 +75,7 @@ st.markdown("""
     .source-box {
         background-color: #050505;
         border: 1px solid #1f1f1f;
-        border-left: 4px solid #3b82f6;
+        border-left: 4px solid #c6a15b;
         padding: 0.85rem 1.1rem;
         border-radius: 6px;
         margin-bottom: 0.75rem;
@@ -86,7 +86,7 @@ st.markdown("""
     
     .source-meta {
         font-weight: 600;
-        color: #60a5fa;
+        color: #e4c88a;
         margin-bottom: 0.4rem;
         display: flex;
         align-items: center;
@@ -94,8 +94,9 @@ st.markdown("""
     }
     
     .relevance-badge {
-        background-color: #1e3a8a;
-        color: #93c5fd;
+        background-color: #211a0c;
+        color: #e4c88a;
+        border: 1px solid rgba(198, 161, 91, 0.35);
         padding: 2px 8px;
         border-radius: 12px;
         font-size: 0.78rem;
