@@ -13,8 +13,8 @@ vemv/
 bin/
 .env
 
-# Streamlit
-.streamlit/
+# Streamlit secrets (theme config in .streamlit/config.toml is tracked)
+.streamlit/secrets.toml
 
 # OS / IDE
 .DS_Store
